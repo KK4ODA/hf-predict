@@ -94,7 +94,14 @@ fn answer_connection(
          Cache-Control: no-store\r\nConnection: close\r\n\r\n{text}",
         text.len()
     )?;
-    stream.flush()
+    stream.flush()?;
+    // Close gracefully: say the answer is complete, then read until the other end closes.
+    // Dropping a socket on Windows while the other end still sends, or before it has read,
+    // can reset the connection, and the client then loses the answer.
+    stream.shutdown(std::net::Shutdown::Write)?;
+    stream.set_read_timeout(Some(Duration::from_secs(1)))?;
+    let _ = std::io::copy(&mut reader, &mut std::io::sink());
+    Ok(())
 }
 
 /// The answer to a request's head (its request line, then its headers): a status line's code

@@ -12,7 +12,7 @@ The application stays useful with little or no Internet: portable operation, Fie
 
 ## Status
 
-All ten phases of the [roadmap](docs/engineering-assessment.md#18-implementation-roadmap) are in, as of v0.10.2 (October 2026). Installers for Windows, macOS and Linux are on the [Releases](https://github.com/KK4ODA/hf-predict/releases) page and the app updates itself from there. Builds are not code-signed yet, so Windows and macOS warn on install.
+All ten phases of the [roadmap](docs/engineering-assessment.md#18-implementation-roadmap) are in since v0.10.2 (October 2026). The newest release is v0.15.0 (2026-12-10), which added the evidence address other programs read (RadioPost among them). Installers for Windows, macOS and Linux are on the [Releases](https://github.com/KK4ODA/hf-predict/releases) page and the app updates itself from there. Builds are not code-signed yet, so Windows and macOS warn on install.
 
 ## What it does
 
